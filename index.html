@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EGGC project page with an abstract, a video demonstration, and qualitative comparisons.">
+    <title>EGGC | Event-Guided Geometric Correction</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="project">
+      <div class="shell resources">
+        <section id="abstract" class="resource-section" aria-labelledby="abstract-title">
+          <div class="section-heading">
+            <h2 id="abstract-title">Abstract</h2>
+          </div>
+          <p class="abstract-text">Feed-forward Gaussian Splatting enables fast 3D reconstruction, but degraded RGB observations under rapid ego-motion and low-light conditions can compromise geometric estimation. Event cameras provide reliable measurements under these conditions. However, existing event-based methods typically rely on time-consuming per-scene optimization or exhibit limited generalization due to insufficient pretraining. We present EGGC, a purely event-driven framework for geometric correction in feed-forward 3DGS. EGGC first reconstructs intensity frames from events to leverage pretrained geometric models. An Event Geometric Adapter then extracts spatiotemporal evidence from raw events to correct geometric biases caused by reconstruction artifacts and photometric errors. The adapter is supervised by geometric and photometric consistency objectives derived from the event generation model. Experiments show that EGGC preserves the reconstruction efficiency and generalization of feed-forward models while substantially narrowing the performance gap with optimization-based event methods.</p>
+          <figure id="figure-1" class="figure-compact">
+            <img src="assets/figure-1.webp" alt="Degraded RGB reconstruction, event-stream input, and the geometric correction and rendering stages of EGGC." width="1536" height="1578" loading="lazy" decoding="async">
+            <figcaption><span class="id">Figure 1.</span> Degraded RGB sequences lead to poor scene reconstruction (a). Artifacts and cross-view photometric discrepancies in event-reconstructed frames (b) cause geometric matching errors in feed-forward models (c). We use raw events to correct the corrupted geometric priors (d), thereby improving the reconstruction (e).</figcaption>
+          </figure>
+        </section>
+
+        <section id="video" class="resource-section" aria-labelledby="video-title">
+          <div class="section-heading">
+            <h2 id="video-title">Demonstration</h2>
+          </div>
+          <video class="project-video" controls playsinline controlslist="nodownload" preload="metadata"
+            width="958" height="480" poster="assets/video-poster.jpg"
+            aria-labelledby="video-title">
+            <source src="assets/VideosVis.mp4" type="video/mp4">
+          </video>
+        </section>
+
+        <div class="resource-section">
+          <figure id="figure-2" class="figure-wide">
+            <img src="assets/figure-2.webp" alt="Rendering comparisons across event-based methods and RGB observations for EDS and TUM-VIE." width="1920" height="786" loading="lazy" decoding="async">
+            <figcaption><span class="id">Figure 2.</span> Qualitative results across multiple datasets.</figcaption>
+          </figure>
+
+          <figure id="figure-3" class="figure-square">
+            <img src="assets/figure-3.webp" alt="Rendered images and depth maps for the baseline and EGGC across multiple test views" width="2466" height="2473" loading="lazy" decoding="async">
+            <figcaption><span class="id">Figure 3.</span> Additional qualitative comparisons. Each row corresponds to one test view. From left to right, we show the original RGB capture; the grayscale rendering and depth from the E2VID+DA3 baseline; the grayscale rendering and depth after adding EGGC; and per-event depth. Because the RGB and event cameras have different intrinsics and fields of view, the RGB capture is shown in its native camera view and depicts the scene content at a smaller image scale. Depth maps are shown in pseudocolor.</figcaption>
+          </figure>
+
+          <figure id="figure-4">
+            <img src="assets/figure-4.webp" alt="Baseline and EGGC rendering comparisons across combinations of E2VID, SSL-E2VID, DA3, and AnySplat." width="1920" height="598" loading="lazy" decoding="async">
+            <figcaption><span class="id">Figure 4.</span> Qualitative comparison of different combinations of Geometric Transformers and event-to-intensity reconstruction.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
